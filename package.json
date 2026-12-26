@@ -1,0 +1,39 @@
+{
+  "name": "symphony",
+  "version": "0.1.0",
+  "description": "Node.js + Vue 3 implementation of the OpenAI Symphony Service Specification",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "symphony": "dist/cli.js"
+  },
+  "workspaces": [
+    "web"
+  ],
+  "scripts": {
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "npm --workspace web run build",
+    "build": "npm run build:server && npm run build:web",
+    "typecheck:server": "tsc --noEmit -p tsconfig.json",
+    "typecheck:web": "npm --workspace web run typecheck",
+    "typecheck": "npm run typecheck:server && npm run typecheck:web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:web": "npm --workspace web run dev",
+    "start": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "liquidjs": "^10.21.0",
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}
